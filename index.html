@@ -250,5 +250,39 @@ function strip(el,items,type){
 strip(document.getElementById("ti"),DESIGNS,"i");
 strip(document.getElementById("tv"),CLIPS,"v");
 </script>
+<style>
+#lang{margin-inline-start:18px;background:none;color:inherit;border:1.5px solid var(--line);border-radius:4px;padding:4px 12px;cursor:pointer;font:600 14px Cairo,sans-serif}
+.marq{direction:ltr}
+[dir=rtl] body,[dir=rtl] body *:not(svg *){font-family:Cairo,Tahoma,sans-serif!important;letter-spacing:0!important}
+[dir=rtl] h1{line-height:1.2}
+[dir=rtl] nav a{margin:0 0 0 22px}
+[dir=rtl] .btn.alt:not(#close){margin:0 10px 0 0}
+@media (max-width:420px){nav a{font-size:14px}[dir=rtl] nav a{margin-left:10px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+var AR={"Work":"أعمالي","Services":"خدماتي","Contact":"تواصل معي","Mina Atef":"مينا عاطف","Video editor & designer":"مونتير ومصمم جرافيك",
+"I cut videos that hold attention and design visuals that make brands easy to remember.":"أصنع مونتاجًا يشد الانتباه، وتصميمات تجعل علامتك التجارية لا تُنسى.",
+"See my work":"شاهد أعمالي","Hire me":"اطلب خدمتي","In motion":"أعمال متحركة","Designs":"التصميمات","Videos":"الفيديوهات","Selected work":"أعمال مختارة","All":"الكل",
+"Intro animation":"مقدمة متحركة","Kinetic typography":"نصوص متحركة","Motion graphics":"موشن جرافيك","Logo & identity":"الشعار والهوية البصرية","Social media pack":"تصميمات السوشيال ميديا","Thumbnail set":"صور مصغرة للفيديوهات",
+"Video · motion graphics":"فيديو · موشن جرافيك","Design":"تصميم","What I do":"ماذا أقدم؟","Video editing":"مونتاج الفيديو",
+"Promos, YouTube videos, reels and ads, cut for pace and clarity.":"إعلانات ترويجية وفيديوهات يوتيوب وريلز، بإيقاع مضبوط ورسالة واضحة.",
+"Graphic design":"التصميم الجرافيكي","Logos, brand identities and social media packs that look consistent everywhere.":"شعارات وهويات بصرية وتصميمات سوشيال ميديا متناسقة على كل المنصات.",
+"Thumbnails & covers":"الصور المصغرة والأغلفة","Eye-catching images that get your videos clicked.":"صور جذابة تشجع الناس على مشاهدة فيديوهاتك.",
+"Let’s work together":"لنعمل معًا","Have a video or a design in mind? Send me the details and I’ll get back to you.":"لديك فكرة فيديو أو تصميم؟ أرسل لي التفاصيل وسأرد عليك.",
+"Email":"البريد الإلكتروني","Instagram":"إنستجرام","YouTube":"يوتيوب","WhatsApp":"واتساب","Close":"إغلاق","This project is coming soon.":"هذا المشروع سيُضاف قريبًا."};
+var btn=document.createElement("button");btn.id="lang";btn.type="button";document.querySelector("header.top nav").appendChild(btn);
+var ar=false;try{ar=localStorage.getItem("lang")==="ar"}catch(e){}
+function apply(){
+ document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";btn.textContent=ar?"EN":"عربي";
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){if(n.parentNode.closest("script,#lang"))continue;
+  if(n._en===undefined)n._en=n.nodeValue;var k=n._en.trim();
+  var v=ar&&AR[k]?n._en.replace(k,function(){return AR[k]}):n._en;if(n.nodeValue!==v)n.nodeValue=v}}
+btn.onclick=function(){ar=!ar;try{localStorage.setItem("lang",ar?"ar":"en")}catch(e){}};
+document.addEventListener("click",apply);apply();
+})();
+</script>
 </body>
 </html>
